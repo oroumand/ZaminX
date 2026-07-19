@@ -1,0 +1,14 @@
+﻿CREATE SCHEMA IF NOT EXISTS dbo;
+
+CREATE TABLE IF NOT EXISTS dbo."ParrotTranslations"
+(
+    "Id" BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "Key" VARCHAR(450) NOT NULL,
+    "Culture" VARCHAR(32),
+    "Value" TEXT NOT NULL,
+    "CreatedAtUtc" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "UpdatedAtUtc" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS "UX_ParrotTranslations_Key_Culture"
+ON dbo."ParrotTranslations" ("Key", "Culture");

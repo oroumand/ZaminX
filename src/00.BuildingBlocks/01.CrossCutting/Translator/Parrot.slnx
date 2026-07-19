@@ -5,6 +5,7 @@
   <Folder Name="/src/">
     <Project Path="src/Abstractions/ZaminX.BuildingBlocks.CrossCutting.Translator.Abstractions.csproj" />
     <Project Path="src/Parrot/ZaminX.BuildingBlocks.CrossCutting.Translator.Parrot.csproj" />
+    <Project Path="src/PostgreSQL/ZaminX.BuildingBlocks.CrossCutting.Translator.PostgreSQL.csproj" />
     <Project Path="src/SqlServer/ZaminX.BuildingBlocks.CrossCutting.Translator.SqlServer.csproj" />
   </Folder>
 </Solution>

@@ -8,6 +8,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Parrot\ZaminX.BuildingBlocks.CrossCutting.Translator.Parrot.csproj" />
+    <ProjectReference Include="..\..\src\PostgreSQL\ZaminX.BuildingBlocks.CrossCutting.Translator.PostgreSQL.csproj" />
     <ProjectReference Include="..\..\src\SqlServer\ZaminX.BuildingBlocks.CrossCutting.Translator.SqlServer.csproj" />
   </ItemGroup>
 
