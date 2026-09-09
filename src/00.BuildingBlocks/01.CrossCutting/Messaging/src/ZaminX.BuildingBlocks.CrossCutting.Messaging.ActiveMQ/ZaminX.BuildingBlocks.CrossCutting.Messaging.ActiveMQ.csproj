@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Apache.NMS.AMQP" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions\ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions.csproj" />
+    </ItemGroup>
+
+</Project>

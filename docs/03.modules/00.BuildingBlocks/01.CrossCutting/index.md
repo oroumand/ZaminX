@@ -90,6 +90,7 @@
 * `Translations`
 * `Serializer`
 * `Caching`
+* `Messaging`
 * `DependencyInjection`
 * `Sinks`
 
@@ -150,6 +151,20 @@ providerهای اولیه آن شامل نسخه InMemory، Redis و SqlServer �
 برای جزئیات بیشتر:
 
 * `caching.md`
+
+---
+
+### Messaging
+
+قابلیتی برای انتقال رویدادهای دامنه به بیرون از process به‌صورت decoupled.
+
+این capability با مدل **replacement-based provider capability** طراحی شده و یک قرارداد مصرفی کوچک شامل `IMessagePublisher`، `IMessageConsumer` و `MessageEnvelope` ارائه می‌کند.
+الگوی Outbox برای انتشار تراکنشی، provider `Postgres` برای persistence و provider `ActiveMQ` برای اتصال به broker بخشی از همین capability هستند.
+قرار گرفتن این capability در خانواده CrossCutting به‌جای خانواده مستقل `05.Messaging` در `adr-017` ثبت شده است.
+
+برای جزئیات بیشتر:
+
+* `messaging.md`
 
 ---
 

@@ -324,6 +324,46 @@ Axiom capability مربوط به لایه Data در زمین X است و یک fo
 * registration flow تثبیت شده
 * مستندسازی انجام شده
 
+## 🆕 Messaging
+
+**وضعیت:** 🟡 نسخه اول منتقل و هم‌راستا شده با قواعد زمین X
+
+**دسته‌بندی:** BuildingBlocks / CrossCutting
+
+Messaging capability مربوط به انتقال رویدادهای دامنه به بیرون از process است و از یک پروژه
+دیگر به زمین X منتقل شده است.
+
+### اجزای اصلی
+
+* `Messaging.Abstractions` (envelope پیام، قراردادهای publisher و consumer و handler)
+* `Messaging.Outbox` (entity، قرارداد store، polling publisher بدون hosting)
+* `Messaging.Postgres` (پیاده‌سازی Outbox store روی PostgreSQL با EF Core و interceptor)
+* `Messaging.ActiveMQ` (binding به ActiveMQ روی AMQP)
+
+### تست
+
+* هر پروژه یک test project واحد دارد (xUnit)
+* پوشش فعلی: contract envelope و serializer، state machine مربوط به `EventOutbox`، backoff،
+  رفتار `OutboxPollingPublisher` با fake، متادیتای مدل EF، رفتار interceptor روی EF InMemory،
+  و validation مربوط به optionها
+* integration test روی PostgreSQL و broker واقعی هنوز پوشش داده نشده است
+
+### تصمیم‌های معماری
+
+* مدل طراحی: replacement-based provider capability
+* جایگاه: خانواده `01.CrossCutting` به‌جای خانواده مستقل `05.Messaging` — ثبت‌شده در `adr-017`
+* Outbox و ActiveMQ به‌عنوان provider همان capability مدل شده‌اند
+* مقادیر مخصوص پروژه مبدأ حذف و به options منتقل شده‌اند (schema و نام صف)
+* hosting برای polling publisher و consumer ارائه نمی‌شود
+
+### Non-goals نسخه فعلی
+
+* الگوی Inbox و idempotency سمت دریافت
+* hosting رسمی
+* provider persistence یا broker دوم
+
+---
+
 ## تصمیم‌های اخیر
 
 * انتقال DI به RuntimeAndRegistration
@@ -334,6 +374,7 @@ Axiom capability مربوط به لایه Data در زمین X است و یک fo
 * استانداردسازی Options usage
 * حذف over-engineering در runtime capabilityها
 * تعریف و تثبیت Axiom به‌عنوان capability لایه Data در BuildingBlocks
+* انتقال capability مربوط به Messaging و قرار دادن آن در خانواده CrossCutting (`adr-017`)
 
 ---
 

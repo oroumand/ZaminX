@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions/ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions.csproj" />
+    <Project Path="src/ZaminX.BuildingBlocks.CrossCutting.Messaging.Outbox/ZaminX.BuildingBlocks.CrossCutting.Messaging.Outbox.csproj" />
+    <Project Path="src/ZaminX.BuildingBlocks.CrossCutting.Messaging.Postgres/ZaminX.BuildingBlocks.CrossCutting.Messaging.Postgres.csproj" />
+    <Project Path="src/ZaminX.BuildingBlocks.CrossCutting.Messaging.ActiveMQ/ZaminX.BuildingBlocks.CrossCutting.Messaging.ActiveMQ.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions.Tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions.Tests.csproj" />
+    <Project Path="tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.Outbox.Tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.Outbox.Tests.csproj" />
+    <Project Path="tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.Postgres.Tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.Postgres.Tests.csproj" />
+    <Project Path="tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.ActiveMQ.Tests/ZaminX.BuildingBlocks.CrossCutting.Messaging.ActiveMQ.Tests.csproj" />
+  </Folder>
+</Solution>
