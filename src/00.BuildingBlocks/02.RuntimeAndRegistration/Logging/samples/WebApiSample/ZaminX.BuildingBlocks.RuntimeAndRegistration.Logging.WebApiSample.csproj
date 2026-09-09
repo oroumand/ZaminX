@@ -8,4 +8,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Logging\ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="logs\" />
+  </ItemGroup>
 </Project>

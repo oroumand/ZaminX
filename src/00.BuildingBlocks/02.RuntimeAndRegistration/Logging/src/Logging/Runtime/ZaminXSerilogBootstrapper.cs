@@ -1,7 +1,4 @@
-using Serilog;
 using ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Builders;
-using ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Configurations;
-using ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Runtime;
 
 namespace ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Runtime;
 
@@ -18,7 +15,7 @@ internal static class ZaminXSerilogBootstrapper
         }
 
         Log.Logger = SerilogLoggerConfigurator
-            .CreateBaseConfiguration(configuration, builder.Options)
+            .CreateBaseConfiguration(configuration)
             .CreateBootstrapLogger();
     }
 }

@@ -42,11 +42,9 @@ public static class ZaminXLoggingWebApplicationBuilderExtensions
 
         builder.Host.UseSerilog((context, services, loggerConfiguration) =>
         {
-            SerilogLoggerConfigurator.Configure(
-                loggerConfiguration,
-                context.Configuration,
-                services,
-                loggingBuilder.Options);
+            SerilogLoggerConfigurator.Configure(loggerConfiguration,
+                                                context.Configuration,
+                                                services);
         });
 
         return builder;
