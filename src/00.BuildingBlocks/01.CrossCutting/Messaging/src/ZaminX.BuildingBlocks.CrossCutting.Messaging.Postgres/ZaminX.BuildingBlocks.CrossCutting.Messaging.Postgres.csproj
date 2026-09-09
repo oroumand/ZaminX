@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions\ZaminX.BuildingBlocks.CrossCutting.Messaging.Abstractions.csproj" />
+        <ProjectReference Include="..\ZaminX.BuildingBlocks.CrossCutting.Messaging.Outbox\ZaminX.BuildingBlocks.CrossCutting.Messaging.Outbox.csproj" />
+        <ProjectReference Include="..\..\..\..\03.DomainAndApplicationPrimitives\Domain\src\ZaminX.BuildingBlocks.Domain\ZaminX.BuildingBlocks.Domain.csproj" />
+    </ItemGroup>
+
+</Project>

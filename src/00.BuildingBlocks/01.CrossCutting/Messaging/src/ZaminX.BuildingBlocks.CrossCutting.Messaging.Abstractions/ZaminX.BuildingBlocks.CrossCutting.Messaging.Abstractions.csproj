@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\03.DomainAndApplicationPrimitives\Domain\src\ZaminX.BuildingBlocks.Domain\ZaminX.BuildingBlocks.Domain.csproj" />
+    </ItemGroup>
+
+</Project>
