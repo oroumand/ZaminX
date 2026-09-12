@@ -52,6 +52,7 @@ internal static class SerilogLoggerConfigurator
             {
                 loggerConfiguration.WriteTo.File(
                     path: options.Sinks.File.Path,
+                    outputTemplate: options.Sinks.File.Format,
                     rollingInterval: options.Sinks.File.RollingInterval,
                     shared: options.Sinks.File.Shared,
                     fileSizeLimitBytes: options.Sinks.File.FileSizeLimitBytes,
