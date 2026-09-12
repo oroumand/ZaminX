@@ -1,5 +1,8 @@
 using Serilog;
 using Serilog.Events;
+using Serilog.Formatting;
+using Serilog.Formatting.Compact;
+using Serilog.Formatting.Json;
 using ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Configurations;
 
 namespace ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Runtime;
@@ -44,12 +47,36 @@ internal static class SerilogLoggerConfigurator
 
         if (options.Sinks.File.Enabled)
         {
-            loggerConfiguration.WriteTo.File(
-                path: options.Sinks.File.Path,
-                rollingInterval: options.Sinks.File.RollingInterval,
-                shared: options.Sinks.File.Shared,
-                fileSizeLimitBytes: options.Sinks.File.FileSizeLimitBytes,
-                retainedFileCountLimit: options.Sinks.File.RetainedFileCountLimit);
+            ITextFormatter? formatter = options.Sinks.File.Formatter?.Trim() switch
+            {
+                null or "" => null,
+                "Serilog.Formatting.Json.JsonFormatter" => new JsonFormatter(),
+                "Serilog.Formatting.Compact.CompactJsonFormatter" => new CompactJsonFormatter(),
+                _ => throw new InvalidOperationException(
+                    "Logging:Sinks:File:Formatter must be 'Serilog.Formatting.Json.JsonFormatter', " +
+                    "'Serilog.Formatting.Compact.CompactJsonFormatter', or empty.")
+            };
+
+            if (formatter is null)
+            {
+                loggerConfiguration.WriteTo.File(
+                    path: options.Sinks.File.Path,
+                    outputTemplate: options.Sinks.File.Format,
+                    rollingInterval: options.Sinks.File.RollingInterval,
+                    shared: options.Sinks.File.Shared,
+                    fileSizeLimitBytes: options.Sinks.File.FileSizeLimitBytes,
+                    retainedFileCountLimit: options.Sinks.File.RetainedFileCountLimit);
+            }
+            else
+            {
+                loggerConfiguration.WriteTo.File(
+                    formatter: formatter,
+                    path: options.Sinks.File.Path,
+                    rollingInterval: options.Sinks.File.RollingInterval,
+                    shared: options.Sinks.File.Shared,
+                    fileSizeLimitBytes: options.Sinks.File.FileSizeLimitBytes,
+                    retainedFileCountLimit: options.Sinks.File.RetainedFileCountLimit);
+            }
         }
 
         if (options.Sinks.Seq.Enabled && string.IsNullOrWhiteSpace(options.Sinks.Seq.ServerUrl) is false)
