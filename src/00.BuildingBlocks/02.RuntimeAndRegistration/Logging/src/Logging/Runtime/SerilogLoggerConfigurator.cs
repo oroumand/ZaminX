@@ -1,6 +1,7 @@
 using Serilog;
 using Serilog.Events;
 using Serilog.Formatting;
+using Serilog.Formatting.Compact;
 using Serilog.Formatting.Json;
 using ZaminX.BuildingBlocks.RuntimeAndRegistration.Logging.Configurations;
 
@@ -46,7 +47,15 @@ internal static class SerilogLoggerConfigurator
 
         if (options.Sinks.File.Enabled)
         {
-            var formatter = CreateFileFormatter(options.Sinks.File.Formatter);
+            ITextFormatter? formatter = options.Sinks.File.Formatter?.Trim() switch
+            {
+                null or "" => null,
+                "Serilog.Formatting.Json.JsonFormatter" => new JsonFormatter(),
+                "Serilog.Formatting.Compact.CompactJsonFormatter" => new CompactJsonFormatter(),
+                _ => throw new InvalidOperationException(
+                    "Logging:Sinks:File:Formatter must be 'Serilog.Formatting.Json.JsonFormatter', " +
+                    "'Serilog.Formatting.Compact.CompactJsonFormatter', or empty.")
+            };
 
             if (formatter is null)
             {
@@ -74,33 +83,6 @@ internal static class SerilogLoggerConfigurator
         {
             loggerConfiguration.WriteTo.Seq(options.Sinks.Seq.ServerUrl!, apiKey: options.Sinks.Seq.ApiKey);
         }
-    }
-
-    private static ITextFormatter? CreateFileFormatter(string? formatterName)
-    {
-        if (string.IsNullOrWhiteSpace(formatterName))
-        {
-            return null;
-        }
-
-        var formatterType = Type.GetType(formatterName, throwOnError: false)
-                            ?? typeof(JsonFormatter).Assembly.GetType(formatterName, throwOnError: false);
-
-        if (formatterType is null || !typeof(ITextFormatter).IsAssignableFrom(formatterType))
-        {
-            throw new InvalidOperationException($"Logging:Sinks:File:Formatter '{formatterName}' must implement {nameof(ITextFormatter)}.");
-        }
-
-        var constructor = formatterType.GetConstructor(Type.EmptyTypes)
-                          ?? formatterType.GetConstructors().FirstOrDefault(candidate => candidate.GetParameters().All(parameter => parameter.IsOptional));
-
-        if (constructor is null)
-        {
-            throw new InvalidOperationException($"Logging:Sinks:File:Formatter '{formatterName}' must have a parameterless constructor.");
-        }
-
-        var arguments = constructor.GetParameters().Select(parameter => parameter.DefaultValue).ToArray();
-        return (ITextFormatter)constructor.Invoke(arguments);
     }
 
     private static void ApplyConfiguredEnrichers(LoggerConfiguration loggerConfiguration, ZaminXLoggingOptions options)
